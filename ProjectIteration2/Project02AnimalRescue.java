@@ -105,6 +105,15 @@ public class Project02AnimalRescue
 //After independently implementing and testing the Animal class,
 //add your completed Animal class below.
 
+class Animal
+{
+	// Creating private animal instance variables
+	private String name;
+	private String species;
+	private double weight;
+	private double dailyFoodAmount;
+}
+
 //================= RESCUE CENTER CLASS =================
 //After independently implementing and testing each RescueCenter
 //method, add your completed RescueCenter class below.
