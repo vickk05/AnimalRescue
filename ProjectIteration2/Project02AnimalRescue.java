@@ -123,6 +123,11 @@ class Animal
 		this.dailyFoodAmount = dailyFoodAmount;
 				
 	}
+	
+	String getName()
+	{
+		return name;
+	}
 }
 
 //================= RESCUE CENTER CLASS =================
