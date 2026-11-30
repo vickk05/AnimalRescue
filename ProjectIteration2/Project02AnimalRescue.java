@@ -112,6 +112,17 @@ class Animal
 	private String species;
 	private double weight;
 	private double dailyFoodAmount;
+	
+	
+	// Create the Animal constructor 
+	Animal (String name, String species, double weight, double dailyFoodAmount)
+	{
+		this.name = name;
+		this.species = species;
+		this.weight = weight;
+		this.dailyFoodAmount = dailyFoodAmount;
+				
+	}
 }
 
 //================= RESCUE CENTER CLASS =================
