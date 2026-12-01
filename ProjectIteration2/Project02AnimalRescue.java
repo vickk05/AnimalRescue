@@ -173,7 +173,7 @@ class Animal
 	}
 	
 	/**
-	 * Calculates the daily food for the need of weekly food.
+	 * Calculates the daily food by 7 to receive the weekly food of a animal.
 	 * @return the weekly food
 	 */
 	double calculateWeeklyFood()
@@ -288,7 +288,8 @@ class RescueCenter
 	 */
 	void addAnimal(Animal newAnimal)
 	{
-		if(animalCount < maxAnimals)
+		// The if-else statement checks if there is room for another animal.
+		if (animalCount < maxAnimals)
 		{
 			animals[animalCount] = newAnimal;
 			animalCount++;
@@ -309,8 +310,9 @@ class RescueCenter
 	    System.out.println("Maximum number of animals: " + maxAnimals);
 	    System.out.println("Current number of animals: " + animalCount);
 	    System.out.println();
-
-		for(int i = 0; i < animalCount; i++)
+	    
+	    // This for loop will display each animal's information.
+		for (int i = 0; i < animalCount; i++)
 		{
 			animals[i].displayAnimalAnalysis();
 		}
@@ -324,7 +326,8 @@ class RescueCenter
 	{
 		double totalWeeklyFood = 0;
 		
-		for(int i = 0; i < animalCount; i++)
+		// We use a for loop that will repeat until all animals' food has been added up.
+		for (int i = 0; i < animalCount; i++)
 		{
 			totalWeeklyFood += animals[i].calculateWeeklyFood();
 		}
@@ -341,12 +344,14 @@ class RescueCenter
 		double totalDailyFood = 0;
 		double averageDailyFood = 0;
 		
-		for(int i = 0; i < animalCount; i++)
+		// The for loop adds up all the animals' daily food amount.
+		for (int i = 0; i < animalCount; i++)
 		{
 			totalDailyFood += animals[i].getDailyFoodAmount();
 		}
 		
-		if(animalCount > 0)
+		// The if statement will prevent division by zero.
+		if (animalCount > 0)
 		{
 			averageDailyFood = totalDailyFood / animalCount;
 		}
@@ -361,9 +366,14 @@ class RescueCenter
 	void displayAnimalsAtOrAboveAverageDailyFood(double average)
 	{
 		System.out.println("Animals at or above the average daily food amount:");
-		for(int i = 0; i < animalCount; i++)
+		
+		/*
+		 *  The for loop will run through the animals and check if the animal is at or 
+		 *  above average.
+		 */
+		for (int i = 0; i < animalCount; i++)
 		{
-			if(animals[i].getDailyFoodAmount() >= average) 
+			if (animals[i].getDailyFoodAmount() >= average) 
 			{
 				
 				System.out.printf("%s: %.2f cups%n", animals[i].getName(), animals[i].getDailyFoodAmount());
@@ -374,7 +384,7 @@ class RescueCenter
 	
 	/**
 	 * Writes the rescue center's animal information and food analysis
-	 * to a text file and displays the file.
+	 * to a text file and displays the file's absolute path.
 	 * @param fileName the name of the output file
 	 * @throws FileNotFoundException if the file can't be opened
 	 */
@@ -393,7 +403,7 @@ class RescueCenter
 		
 		output.println();
 		
-		for(int i = 0; i < animalCount; i++)
+		for (int i = 0; i < animalCount; i++)
 		{
 			output.println(
 					"Name: " + animals[i].getName()
@@ -423,9 +433,9 @@ class RescueCenter
 
 		output.println("Animals at or above the average daily food amount:");
 
-		for(int i = 0; i < animalCount; i++)
+		for (int i = 0; i < animalCount; i++)
 		{
-		    if(animals[i].getDailyFoodAmount() >= average)
+		    if (animals[i].getDailyFoodAmount() >= average)
 		    {
 		        output.printf("%s: %.2f cups%n",
 		                animals[i].getName(),
