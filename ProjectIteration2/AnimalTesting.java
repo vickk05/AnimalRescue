@@ -93,6 +93,15 @@ class Animal
 				+ "\nDaily food amount: " + dailyFoodAmount
 				+ "\nWeekly food amount: " + calculateWeeklyFood());
 	}
+	
+	
+}
+
+class ResueCenter
+{
+	private String name;
+	private Animal[] animals;
+	private int animalCount;
 }
 	
 	
