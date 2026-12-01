@@ -1,0 +1,50 @@
+========== Animal Happy Tails Rescue Summary ==========
+
+Rescue Name: Happy Tails Rescue
+Maximum number of animals: 5
+Current number of animals: 5
+
+Name: John
+Species: Dog
+Weight: 50.0 lbs
+Weight Category: Large
+Daily food amount: 3.00 cups
+Weekly food amount: 21.00 cups
+----------------------------------------
+Name: Rock
+Species: Cat
+Weight: 40.0 lbs
+Weight Category: Medium
+Daily food amount: 2.50 cups
+Weekly food amount: 17.50 cups
+----------------------------------------
+Name: Moose
+Species: Bird
+Weight: 3.0 lbs
+Weight Category: Small
+Daily food amount: 1.00 cups
+Weekly food amount: 7.00 cups
+----------------------------------------
+Name: Russel
+Species: Bird
+Weight: 2.0 lbs
+Weight Category: Small
+Daily food amount: 0.50 cups
+Weekly food amount: 3.50 cups
+----------------------------------------
+Name: Eli
+Species: Dog
+Weight: 100.0 lbs
+Weight Category: Extra Large
+Daily food amount: 8.00 cups
+Weekly food amount: 56.00 cups
+----------------------------------------
+
+========== Happy Tails Rescue Food Analysis ==========
+Total number of animals: 5
+Total weekly food required: 105.00 cups
+Average daily food amount: 3.00 cups
+Animals at or above the average daily food amount:
+John: 3.00 cups
+Eli: 8.00 cups
+========================================

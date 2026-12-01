@@ -1,0 +1,5 @@
+John Dog 50.0 3.0
+Rock Cat 40.0 2.5
+Moose Bird 3.0 1.0
+Russel Bird 2.0 0.5
+Eli Dog 100.0 8.0

@@ -4,7 +4,7 @@ import java.io.PrintWriter;
 import java.util.Scanner;
 
 /*
- * Name: [Your Name]
+ * Name: Victor Munoz
  * Class: CS1050
  * Description: Animal Rescue Center Analysis - Iteration 02
  */
@@ -105,6 +105,10 @@ public class Project02AnimalRescue
 //After independently implementing and testing the Animal class,
 //add your completed Animal class below.
 
+/**
+ *  The animal class will store information about an animal.
+ */
+
 class Animal
 {
 	// Creating private animal instance variables
@@ -114,7 +118,14 @@ class Animal
 	private double dailyFoodAmount;
 	
 	
-	// Create the Animal constructor 
+	
+	/**
+	 * Creates an animal
+	 * @param name the animal's name
+	 * @param species the animals species
+	 * @param weight the animal's weight
+	 * @param dailyFoodAmount daily food in cups
+	 */
 	Animal (String name, String species, double weight, double dailyFoodAmount)
 	{
 		this.name = name;
@@ -124,29 +135,46 @@ class Animal
 				
 	}
 	// These are the getter methods I created that will retrieve the animals' information.
+
+	/**
+	 * Gets the name of the animal.
+	 * @return the animal's name
+	 */
 	String getName()
 	{
 		return name;
 	}
 	
+	/**
+	 * Gets the species of the animal.
+	 * @return the animal's species
+	 */
 	String getSpecies()
 	{
 		return species;
 	}
 	
+	/**
+	 * Gets the animals' weights.
+	 * @return the animal's weight
+	 */
 	double getWeight()
 	{
 		return weight;
 	}
 	
+	/**
+	 * Gets the animals' daily food amount.
+	 * @return the animals' daily food amount
+	 */
 	double getDailyFoodAmount()
 	{
 		return dailyFoodAmount;
 	}
 	
-	/*
-	 *  The method will calculate the weekly food amount by multiplying
-	 *  the daily food by a week. This gets and returns the weekly food amount.
+	/**
+	 * Calculates the daily food for the need of weekly food.
+	 * @return the weekly food
 	 */
 	double calculateWeeklyFood()
 	{
@@ -154,7 +182,10 @@ class Animal
 		return DAYS_WEEK * dailyFoodAmount;
 	}
 	
-	// Determines the animals weight by using an if-else multi-way statement.
+	/**
+	 * Use an if-else multiway statement to get the weight category based on weight.
+	 * @return the weight category
+	 */
 	String determineWeightCategory()
 	{
 		final int SMALL_WEIGHT = 20;
@@ -183,7 +214,9 @@ class Animal
 		return weightCategory;
 	}
 	
-	// Displays the animals Information.
+	/**
+	 * Displays the animals' information.
+	 */
 	void displayAnimalAnalysis()
 	{
 		System.out.println(
@@ -206,6 +239,9 @@ class Animal
 //After independently implementing and testing each RescueCenter
 //method, add your completed RescueCenter class below.
 
+/**
+ * Stores and deals with all the animals in the rescue center.
+ */
 class RescueCenter
 {
 	private String name;
@@ -214,6 +250,11 @@ class RescueCenter
 	private int maxAnimals;
 	
 
+	/**
+	 * Creates a rescue center with a max number of animals.
+	 * @param name the name of the rescue center
+	 * @param maxAnimals the max number of animals allowed
+	 */
 	RescueCenter(String name, int maxAnimals)
 	{
 		this.name = name;
@@ -222,16 +263,29 @@ class RescueCenter
 		animalCount = 0;
 	}
 	
+	/**
+	 * 
+	 * @return the rescue centers name
+	 */
 	String getRescueName()
 	{
 		return name;
 	}
 	
+	/**
+	 * 
+	 * @return current number of animals
+	 */
 	int getAnimalCount()
 	{
 		return animalCount;
 	}
 	
+	/**
+	 * Adds an animal as long as the rescue center has space, 
+	 * If not, it'll show it can't be added.
+	 * @param newAnimal the animal being added.
+	 */
 	void addAnimal(Animal newAnimal)
 	{
 		if(animalCount < maxAnimals)
@@ -245,6 +299,9 @@ class RescueCenter
 		}
 	}
 	
+	/**
+	 * Displays the center's information and the animals.
+	 */
 	void displayAnimalResults()
 	{
 		System.out.println("\n========== Animal " + name + " Summary ==========");
@@ -259,6 +316,10 @@ class RescueCenter
 		}
 	}
 	
+	/**
+	 * Calculates the total weekly food needed.
+	 * @return the total weekly food
+	 */
 	double calculateTotalWeeklyFood()
 	{
 		double totalWeeklyFood = 0;
@@ -271,6 +332,10 @@ class RescueCenter
 		return totalWeeklyFood;
 	}
 	
+	/**
+	 * Calculates the average daily food for all animals.
+	 * @return the average daily food
+	 */
 	double calculateAverageDailyFood()
 	{
 		double totalDailyFood = 0;
@@ -289,6 +354,10 @@ class RescueCenter
 		return averageDailyFood;
 	}
 	
+	/**
+	 * Displays all animals above or at average daily food amount
+	 * @param average food amount
+	 */
 	void displayAnimalsAtOrAboveAverageDailyFood(double average)
 	{
 		System.out.println("Animals at or above the average daily food amount:");
@@ -303,6 +372,12 @@ class RescueCenter
 		}
 	}
 	
+	/**
+	 * Writes the rescue center's animal information and food analysis
+	 * to a text file and displays the file.
+	 * @param fileName the name of the output file
+	 * @throws FileNotFoundException if the file can't be opened
+	 */
 	public void writeAnimalsToFile(String fileName) throws FileNotFoundException 
 	{
 		File file = new File(fileName);

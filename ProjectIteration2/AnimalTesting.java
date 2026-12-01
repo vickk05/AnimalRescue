@@ -60,7 +60,7 @@ public class AnimalTesting {
 
 }
 
-class Animal
+ Animal
 {
 	// Creating private animal instance variables
 	private String name;
@@ -143,7 +143,7 @@ class Animal
 	
 }
 
-class RescueCenter
+ RescueCenter
 {
 	private String name;
 	private Animal[] animals;
