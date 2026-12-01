@@ -195,3 +195,95 @@ class Animal
 //================= RESCUE CENTER CLASS =================
 //After independently implementing and testing each RescueCenter
 //method, add your completed RescueCenter class below.
+
+class RescueCenter
+{
+	private String name;
+	private Animal[] animals;
+	private int animalCount;
+	private int maxAnimals;
+	
+
+	RescueCenter(String name, int maxAnimals)
+	{
+		this.name = name;
+		this.maxAnimals = maxAnimals;
+		animals = new Animal[maxAnimals];
+		animalCount = 0;
+	}
+	
+	String getRescueName()
+	{
+		return name;
+	}
+	
+	int getAnimalCount()
+	{
+		return animalCount;
+	}
+	
+	void addAnimal(Animal newAnimal)
+	{
+		if(animalCount < maxAnimals)
+		{
+			animals[animalCount] = newAnimal;
+			animalCount++;
+		}
+	}
+	
+	void displayAnimalResults()
+	{
+		System.out.println("\n========== Animal " + name + " Summary ==========");
+		System.out.println("\nRescue Name: " + name);
+	    System.out.println("Maximum number of animals: " + maxAnimals);
+	    System.out.println("Current number of animals: " + animalCount);
+
+		for(int i = 0; i < animalCount; i++)
+		{
+			animals[i].displayAnimalAnalysis();
+		}
+	}
+	
+	double calculateTotalWeeklyFood()
+	{
+		double totalWeeklyFood = 0;
+		
+		for(int i = 0; i < animalCount; i++)
+		{
+			totalWeeklyFood += animals[i].calculateWeeklyFood();
+		}
+		
+		return totalWeeklyFood;
+	}
+	
+	double calculateAverageDailyFood()
+	{
+		double totalDailyFood = 0;
+		double averageDailyFood = 0;
+		
+		for(int i = 0; i < animalCount; i++)
+		{
+			totalDailyFood += animals[i].getDailyFoodAmount();
+		}
+		
+		if(animalCount > 0)
+		{
+			averageDailyFood = totalDailyFood / animalCount;
+		}
+		
+		return averageDailyFood;
+	}
+	
+	void displayAnimalsAtOrAboveAverageDailyFood(double average)
+	{
+		for(int i = 0; i < animalCount; i++)
+		{
+			if(animals[i].getDailyFoodAmount() >= average) 
+			{
+				
+				System.out.printf("%s: %.2f cups%n", animals[i].getName(), animals[i].getDailyFoodAmount());
+			}
+			
+		}
+	}
+}
