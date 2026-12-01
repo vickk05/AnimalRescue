@@ -128,6 +128,21 @@ class Animal
 	{
 		return name;
 	}
+	
+	String getSpecies()
+	{
+		return species;
+	}
+	
+	double getWeight()
+	{
+		return weight;
+	}
+	
+	double getDailyFoodAmount()
+	{
+		return dailyFoodAmount;
+	}
 }
 
 //================= RESCUE CENTER CLASS =================
