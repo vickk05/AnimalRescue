@@ -97,11 +97,21 @@ class Animal
 	
 }
 
-class ResueCenter
+class RescueCenter
 {
 	private String name;
 	private Animal[] animals;
 	private int animalCount;
+	private int maxAnimals;
+	
+
+	RescueCenter(String name, int maxAnimals)
+	{
+		this.name = name;
+		this.maxAnimals = maxAnimals;
+		animals = new Animal[maxAnimals];
+		animalCount = 0;
+	}
 }
 	
 	
