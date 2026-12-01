@@ -51,6 +51,11 @@ public class AnimalTesting {
 		System.out.println("\nTesting Empty Rescue Average Daily Food");
 		System.out.printf("%.2f%n", empty.calculateAverageDailyFood());
 		
+		System.out.println("\nTesting Animals At or Above Average Daily Food");
+		rescue.displayAnimalsAtOrAboveAverageDailyFood(rescue.calculateAverageDailyFood());
+		
+		System.out.println("\nTesting Empty Rescue Center");
+		empty.displayAnimalsAtOrAboveAverageDailyFood(empty.calculateAverageDailyFood());
 	}
 
 }
@@ -216,6 +221,18 @@ class RescueCenter
 		return averageDailyFood;
 	}
 	
+	void displayAnimalsAtOrAboveAverageDailyFood(double average)
+	{
+		for(int i = 0; i < animalCount; i++)
+		{
+			if(animals[i].getDailyFoodAmount() >= average) 
+			{
+				
+				System.out.printf("%s: %.2f cups%n", animals[i].getName(), animals[i].getDailyFoodAmount());
+			}
+			
+		}
+	}
 }
 
 
