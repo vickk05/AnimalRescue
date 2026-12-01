@@ -24,7 +24,7 @@ public class AnimalTesting {
 		animal1.displayAnimalAnalysis();
 		
 		// Testing the RescueCenter class.
-		System.out.println("Testing RescueCenter Getters");
+		System.out.println("\nTesting RescueCenter Getters");
 		System.out.println(rescue.getRescueName());
 		System.out.println(rescue.getAnimalCount());
 	
@@ -37,7 +37,13 @@ public class AnimalTesting {
 		
 		System.out.println("Testing displayAnimalResults");
 		rescue.displayAnimalResults();
-
+		
+		System.out.println("\nTesting Total Weekly Food");
+		System.out.println(rescue.calculateTotalWeeklyFood());
+		
+		System.out.println("\nTesting Empty Rescue Center");
+		RescueCenter empty = new RescueCenter("Empty", 1000);
+		System.out.println(empty.calculateTotalWeeklyFood());
 		
 	}
 
@@ -115,7 +121,7 @@ class Animal
 	void displayAnimalAnalysis()
 	{
 		System.out.println(
-				  "Name: " + name
+				  "\nName: " + name
 				+ "\nSpecies: " + species 
 				+ "\nWeight: " + weight 
 				+ "\nWeight Category: " + determineWeightCategory()
@@ -174,6 +180,17 @@ class RescueCenter
 		}
 	}
 	
+	double calculateTotalWeeklyFood()
+	{
+		double totalWeeklyFood = 0;
+		
+		for(int i = 0; i < animalCount; i++)
+		{
+			totalWeeklyFood += animals[i].calculateWeeklyFood();
+		}
+		
+		return totalWeeklyFood;
+	}
 	
 }
 
