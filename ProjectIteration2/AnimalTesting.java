@@ -45,6 +45,12 @@ public class AnimalTesting {
 		RescueCenter empty = new RescueCenter("Empty", 1000);
 		System.out.println(empty.calculateTotalWeeklyFood());
 		
+		System.out.println("\nTesting Average Daily Food");
+		System.out.printf("%.2f%n", rescue.calculateAverageDailyFood());
+		
+		System.out.println("\nTesting Empty Rescue Average Daily Food");
+		System.out.printf("%.2f%n", empty.calculateAverageDailyFood());
+		
 	}
 
 }
@@ -190,6 +196,24 @@ class RescueCenter
 		}
 		
 		return totalWeeklyFood;
+	}
+	
+	double calculateAverageDailyFood()
+	{
+		double totalDailyFood = 0;
+		double averageDailyFood = 0;
+		
+		for(int i = 0; i < animalCount; i++)
+		{
+			totalDailyFood += animals[i].getDailyFoodAmount();
+		}
+		
+		if(animalCount > 0)
+		{
+			averageDailyFood = totalDailyFood / animalCount;
+		}
+		
+		return averageDailyFood;
 	}
 	
 }
