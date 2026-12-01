@@ -14,6 +14,7 @@ public class AnimalTesting {
 		System.out.println(rescue.getRescueName());
 		System.out.println(rescue.getAnimalCount());
 		rescue.addAnimal(animal);
+		System.out.println(rescue.getAnimalCount());
 
 	}
 
