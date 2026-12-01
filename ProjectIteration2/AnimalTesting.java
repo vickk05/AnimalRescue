@@ -4,11 +4,16 @@ public class AnimalTesting {
 	public static void main(String[] args) {
 		
 		Animal animal = new Animal("Victor", "Dog", 160, 5.0);
+		RescueCenter rescue = new RescueCenter("Victors Center", 100);
 
 		System.out.println(animal.getName() + " " + animal.getSpecies() + " " + animal.getWeight() + " " + animal.getDailyFoodAmount());
 		System.out.println(animal.calculateWeeklyFood());
 		System.out.println(animal.determineWeightCategory());
 		animal.displayAnimalAnalysis();
+		
+		System.out.println(rescue.getRescueName());
+		System.out.println(rescue.getAnimalCount());
+		rescue.addAnimal(animal);
 
 	}
 
@@ -121,6 +126,15 @@ class RescueCenter
 	int getAnimalCount()
 	{
 		return animalCount;
+	}
+	
+	void addAnimal(Animal newAnimal)
+	{
+		if(animalCount < maxAnimals)
+		{
+			animals[animalCount] = newAnimal;
+			animalCount++;
+		}
 	}
 }
 	
