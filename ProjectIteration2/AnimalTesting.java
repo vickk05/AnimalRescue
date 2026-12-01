@@ -112,6 +112,16 @@ class RescueCenter
 		animals = new Animal[maxAnimals];
 		animalCount = 0;
 	}
+	
+	String getRescueName()
+	{
+		return name;
+	}
+	
+	int getAnimalCount()
+	{
+		return animalCount;
+	}
 }
 	
 	
