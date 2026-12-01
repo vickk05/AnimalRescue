@@ -145,7 +145,8 @@ class Animal
 	}
 	double calculateWeeklyFood()
 	{
-		return 7 * dailyFoodAmount;
+		final int DAYS_WEEK = 7;
+		return DAYS_WEEK * dailyFoodAmount;
 	}
 	
 	String determineWeightCategory()
