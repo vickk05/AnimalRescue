@@ -172,6 +172,17 @@ class Animal
 			return "Extra Large";
 		}
 	}
+	
+	void displayAnimalAnalysis()
+	{
+		System.out.println(
+				  "Name: " + name
+				+ "\nSpecies: " + species 
+				+ "\nWeight: " + weight 
+				+ "\nWeight Category: " + determineWeightCategory()
+				+ "\nDaily food amount: " + dailyFoodAmount
+				+ "\nWeekly food amount: " + calculateWeeklyFood());
+	}
 }
 
 //================= RESCUE CENTER CLASS =================

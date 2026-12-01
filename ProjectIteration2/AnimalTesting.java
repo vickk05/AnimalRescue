@@ -8,6 +8,7 @@ public class AnimalTesting {
 		System.out.println(animal.getName() + " " + animal.getSpecies() + " " + animal.getWeight() + " " + animal.getDailyFoodAmount());
 		System.out.println(animal.calculateWeeklyFood());
 		System.out.println(animal.determineWeightCategory());
+		animal.displayAnimalAnalysis();
 
 	}
 
@@ -81,5 +82,18 @@ class Animal
 			return "Extra Large";
 		}
 	}
+	
+	void displayAnimalAnalysis()
+	{
+		System.out.println(
+				  "Name: " + name
+				+ "\nSpecies: " + species 
+				+ "\nWeight: " + weight 
+				+ "\nWeight Category: " + determineWeightCategory()
+				+ "\nDaily food amount: " + dailyFoodAmount
+				+ "\nWeekly food amount: " + calculateWeeklyFood());
+	}
 }
+	
+	
 
