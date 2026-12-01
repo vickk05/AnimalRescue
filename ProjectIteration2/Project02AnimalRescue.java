@@ -161,22 +161,26 @@ class Animal
 		final int MEDIUM_WEIGHT = 50;
 		final int LARGE_WEIGHT = 100;
 		
+		String weightCategory;
+		
 		if (weight < SMALL_WEIGHT)
 		{
-			return "Small";
+			weightCategory = "Small";
 		}
 		else if (weight < MEDIUM_WEIGHT)
 		{
-			return "Medium";
+			weightCategory = "Medium";
 		}
 		else if (weight < LARGE_WEIGHT)
 		{
-		return "Large";
+			weightCategory = "Large";
 		}
 		else
 		{
-			return "Extra Large";
+			weightCategory = "Extra Large";
 		}
+		
+		return weightCategory;
 	}
 	
 	// Displays the animals Information.
@@ -185,10 +189,16 @@ class Animal
 		System.out.println(
 				  "Name: " + name
 				+ "\nSpecies: " + species 
-				+ "\nWeight: " + weight 
-				+ "\nWeight Category: " + determineWeightCategory()
-				+ "\nDaily food amount: " + dailyFoodAmount
-				+ "\nWeekly food amount: " + calculateWeeklyFood());
+				+ "\nWeight: " + weight + " lbs" 
+				+ "\nWeight Category: " + determineWeightCategory());
+		
+		System.out.printf("Daily food amount: %.2f cups%n", dailyFoodAmount);
+		
+		System.out.printf("Weekly food amount: %.2f cups%n", calculateWeeklyFood());
+			
+	    System.out.println("----------------------------------------");
+
+	    
 	}
 }
 
@@ -229,6 +239,10 @@ class RescueCenter
 			animals[animalCount] = newAnimal;
 			animalCount++;
 		}
+		else
+		{
+			System.out.println(name + " is full. Can't add " + newAnimal.getName());
+		}
 	}
 	
 	void displayAnimalResults()
@@ -237,6 +251,7 @@ class RescueCenter
 		System.out.println("\nRescue Name: " + name);
 	    System.out.println("Maximum number of animals: " + maxAnimals);
 	    System.out.println("Current number of animals: " + animalCount);
+	    System.out.println();
 
 		for(int i = 0; i < animalCount; i++)
 		{
@@ -276,6 +291,7 @@ class RescueCenter
 	
 	void displayAnimalsAtOrAboveAverageDailyFood(double average)
 	{
+		System.out.println("Animals at or above the average daily food amount:");
 		for(int i = 0; i < animalCount; i++)
 		{
 			if(animals[i].getDailyFoodAmount() >= average) 
@@ -293,16 +309,19 @@ class RescueCenter
 		PrintWriter output = new PrintWriter(file);
 
 		
-		output.println("\n========== Animal " + name + " Summary ==========");
+		output.println("========== Animal " + name + " Summary ==========");
 		
 		output.println(
 				  "\nRescue Name: " + name
 				+ "\nMaximum number of animals: " + maxAnimals
 				+ "\nCurrent number of animals: " + animalCount);
+		
+		output.println();
+		
 		for(int i = 0; i < animalCount; i++)
 		{
 			output.println(
-					"\nName: " + animals[i].getName()
+					"Name: " + animals[i].getName()
 					+ "\nSpecies: " + animals[i].getSpecies()
 					+ "\nWeight: " + animals[i].getWeight() + " lbs"
 					+ "\nWeight Category: " + animals[i].determineWeightCategory());
@@ -322,6 +341,7 @@ class RescueCenter
 
 		output.printf("Total weekly food required: %.2f cups%n",
 		        calculateTotalWeeklyFood());
+
 		double average = calculateAverageDailyFood();
 
 		output.printf("Average daily food amount: %.2f cups%n", average);
