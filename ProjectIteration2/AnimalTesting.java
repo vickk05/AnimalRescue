@@ -6,6 +6,9 @@ public class AnimalTesting {
 		Animal animal = new Animal("Victor", "Dog", 160, 5.0);
 
 		System.out.println(animal.getName() + " " + animal.getSpecies() + " " + animal.getWeight() + " " + animal.getDailyFoodAmount());
+		System.out.println(animal.calculateWeeklyFood());
+		System.out.println(animal.determineWeightCategory());
+
 	}
 
 }
