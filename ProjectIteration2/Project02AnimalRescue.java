@@ -143,6 +143,34 @@ class Animal
 	{
 		return dailyFoodAmount;
 	}
+	double calculateWeeklyFood()
+	{
+		return 7 * dailyFoodAmount;
+	}
+	
+	String determineWeightCategory()
+	{
+		final int SMALL_WEIGHT = 20;
+		final int MEDIUM_WEIGHT = 50;
+		final int LARGE_WEIGHT = 100;
+		
+		if (weight < SMALL_WEIGHT)
+		{
+			return "Small";
+		}
+		else if (weight < MEDIUM_WEIGHT)
+		{
+			return "Medium";
+		}
+		else if (weight < LARGE_WEIGHT)
+		{
+		return "Large";
+		}
+		else
+		{
+			return "Extra Large";
+		}
+	}
 }
 
 //================= RESCUE CENTER CLASS =================
