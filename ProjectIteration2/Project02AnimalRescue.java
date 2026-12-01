@@ -123,7 +123,7 @@ class Animal
 		this.dailyFoodAmount = dailyFoodAmount;
 				
 	}
-	
+	// These are the getter methods I created that will retrieve the animals' information.
 	String getName()
 	{
 		return name;
@@ -143,12 +143,18 @@ class Animal
 	{
 		return dailyFoodAmount;
 	}
+	
+	/*
+	 *  The method will calculate the weekly food amount by multiplying
+	 *  the daily food by a week. This gets and returns the weekly food amount.
+	 */
 	double calculateWeeklyFood()
 	{
 		final int DAYS_WEEK = 7;
 		return DAYS_WEEK * dailyFoodAmount;
 	}
 	
+	// Determines the animals weight by using an if-else multi-way statement.
 	String determineWeightCategory()
 	{
 		final int SMALL_WEIGHT = 20;
@@ -173,6 +179,7 @@ class Animal
 		}
 	}
 	
+	// Displays the animals Information.
 	void displayAnimalAnalysis()
 	{
 		System.out.println(
