@@ -2,20 +2,43 @@
 public class AnimalTesting {
 
 	public static void main(String[] args) {
+		// Animal class objects.
+		Animal animal1 = new Animal("Victor", "Dog", 160, 5.0);
+		Animal animal2 = new Animal("Deb", "Tiger", 180, 10.0);
+		Animal animal3 =  new Animal("John", "Cat", 40, 2.0);
 		
-		Animal animal = new Animal("Victor", "Dog", 160, 5.0);
+		// RescueCenter Object
 		RescueCenter rescue = new RescueCenter("Victors Center", 100);
 
-		System.out.println(animal.getName() + " " + animal.getSpecies() + " " + animal.getWeight() + " " + animal.getDailyFoodAmount());
-		System.out.println(animal.calculateWeeklyFood());
-		System.out.println(animal.determineWeightCategory());
-		animal.displayAnimalAnalysis();
+		// Testing the Animal class.
+		System.out.println("\nTesting Animal Getters");
+		System.out.println(animal1.getName() + " " + animal1.getSpecies() + " " + animal1.getWeight() + " " + animal1.getDailyFoodAmount());
 		
+		System.out.println("\nTesting Weekly food");
+		System.out.println(animal1.calculateWeeklyFood());
+		
+		System.out.println("\nTesting Weight Category");
+		System.out.println(animal1.determineWeightCategory());
+		
+		System.out.println("\nTesting Animal Analysis");
+		animal1.displayAnimalAnalysis();
+		
+		// Testing the RescueCenter class.
+		System.out.println("Testing RescueCenter Getters");
 		System.out.println(rescue.getRescueName());
 		System.out.println(rescue.getAnimalCount());
-		rescue.addAnimal(animal);
+	
+		System.out.println("Testing addAnimal");
+		rescue.addAnimal(animal1);
+		rescue.addAnimal(animal2);
+		rescue.addAnimal(animal3);
+		
 		System.out.println(rescue.getAnimalCount());
+		
+		System.out.println("Testing displayAnimalResults");
+		rescue.displayAnimalResults();
 
+		
 	}
 
 }
@@ -137,7 +160,23 @@ class RescueCenter
 			animalCount++;
 		}
 	}
+	
+	void displayAnimalResults()
+	{
+		System.out.println("\n========== Animal " + name + " Summary ==========");
+		System.out.println("\nRescue Name: " + name);
+	    System.out.println("Maximum number of animals: " + maxAnimals);
+	    System.out.println("Current number of animals: " + animalCount);
+
+		for(int i = 0; i < animalCount; i++)
+		{
+			animals[i].displayAnimalAnalysis();
+		}
+	}
+	
+	
 }
+
 	
 	
 
